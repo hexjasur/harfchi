@@ -46,7 +46,8 @@ Set-ItemProperty 'HKCU:\Software\Microsoft\Notepad' iPointSize 200 -Type DWord
 Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer' EnableAutoTray 0 -Type DWord
 Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' HideIcons 1 -Type DWord
 # "Avtoyuklashga qo'shildi" kabi bildirishnomalar kadrni to'smasin.
-New-Item -Force 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PushNotifications' | Out-Null
+$push = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PushNotifications'
+if (-not (Test-Path $push)) { New-Item $push | Out-Null }
 Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PushNotifications' ToastEnabled 0 -Type DWord
 Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
 Start-Sleep 6
