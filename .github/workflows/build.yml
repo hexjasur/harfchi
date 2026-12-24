@@ -19,7 +19,12 @@ jobs:
         with:
           name: harfchi
           path: target/release/harfchi.exe
+      # Release saytdan yaratilgan bo'lsa, unga faqat .exe biriktiriladi.
       - if: startsWith(github.ref, 'refs/tags/v')
-        run: gh release create "${{ github.ref_name }}" target/release/harfchi.exe --generate-notes
+        shell: bash
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --generate-notes
+          gh release upload "$TAG" target/release/harfchi.exe --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
