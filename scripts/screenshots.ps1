@@ -44,6 +44,10 @@ New-Item -Force 'HKCU:\Software\Microsoft\Notepad' | Out-Null
 Set-ItemProperty 'HKCU:\Software\Microsoft\Notepad' lfFaceName 'Segoe UI'
 Set-ItemProperty 'HKCU:\Software\Microsoft\Notepad' iPointSize 200 -Type DWord
 Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer' EnableAutoTray 0 -Type DWord
+Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced' HideIcons 1 -Type DWord
+# "Avtoyuklashga qo'shildi" kabi bildirishnomalar kadrni to'smasin.
+New-Item -Force 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PushNotifications' | Out-Null
+Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PushNotifications' ToastEnabled 0 -Type DWord
 Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
 Start-Sleep 6
 if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer; Start-Sleep 6 }
@@ -65,16 +69,16 @@ $frame = 0
 foreach ($c in "Assalomu alaykum!`nShahar, choy, o'zbek, tog'.`nChiroyli yozuv: sh ch o' g'".ToCharArray()) {
   TypeChar $c
   Start-Sleep -Milliseconds 120
-  Capture ('frame{0:d3}' -f $frame++) 40 40 760 380
+  Capture ('frame{0:d3}' -f $frame++) 47 40 746 373
 }
 Start-Sleep 1
-Capture 'notepad' 40 40 760 380
+Capture 'notepad' 47 40 746 373
 Capture 'desktop' 0 0 ([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width) ([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Height)
 
 # Trey menyusini ochamiz (WM_APP+1, WM_RBUTTONUP).
 $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
 [Win]::SetCursorPos($screen.Width - 180, $screen.Height - 42) | Out-Null
-[Win]::PostMessageW([Win]::FindWindowW('HarfchiWindow', $null), 0x8001, [IntPtr]::Zero, [IntPtr]0x205) | Out-Null
+[Win]::PostMessageW([Win]::FindWindowW('HarfchiWindow', [NullString]::Value), 0x8001, [IntPtr]::Zero, [IntPtr]0x205) | Out-Null
 Start-Sleep 2
 Capture 'menu' ($screen.Width - 520) ($screen.Height - 260) 520 260
 
