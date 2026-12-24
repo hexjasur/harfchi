@@ -15,7 +15,7 @@ Yangi o'zbek lotin alifbosida odatdagi klaviaturada tez yozish uchun Windows tre
 
 ## O'rnatish
 
-1. `harfchi.exe` ni doimiy papkaga qo'ying (masalan `C:\Tools\Harfchi`).
+1. [Oxirgi release](https://github.com/hexjasur/harfchi/releases/latest) dan `harfchi.exe` ni yuklab, doimiy papkaga qo'ying (masalan `C:\Tools\Harfchi`).
 2. Bir marta ishga tushiring. U o'zini Windows avtoyuklashiga qo'shadi (menyudan o'chirsa bo'ladi).
 
 O'chirib tashlash: menyuda avtoyuklash belgisini olib, "Chiqish" ni bosing va faylni o'chiring.
