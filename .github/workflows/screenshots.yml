@@ -1,0 +1,26 @@
+name: screenshots
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release
+      - run: ./scripts/screenshots.ps1
+        shell: powershell
+      - name: Natijani vaqtinchalik branch'ga yozish
+        shell: bash
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan screenshots-tmp
+          git rm -rfq --cached .
+          git add -f shots
+          git commit -qm "chore: skrinshotlar"
+          git push -f origin screenshots-tmp
