@@ -29,6 +29,13 @@ cmd.exe
 powershell.exe
 pwsh.exe
 conhost.exe
+# Brauzerlar (ularda ham o'girilsin desangiz, qatorni o'chiring)
+chrome.exe
+msedge.exe
+firefox.exe
+brave.exe
+opera.exe
+browser.exe
 ";
 
 pub fn exclude_file() -> PathBuf {

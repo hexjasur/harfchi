@@ -36,7 +36,7 @@ Yangi o'zbek lotin alifbosida odatdagi klaviaturada tez yozish uchun Windows tre
 
 - **Backspace** o'girishdan darhol keyin bosilsa, asl harflar qaytadi: `Ish` + `oq` kerak bo'lsa, `sh` dan keyin Backspace.
 - **Ctrl+Alt+U** yoki treydagi belgini bosish: yoqish / o'chirish.
-- VS Code, Cursor, JetBrains va terminallarda o'zi jim turadi. Ro'yxat: treydagi menyu → "Istisnolar ro'yxati".
+- VS Code, Cursor, JetBrains, terminallar va brauzerlarda (Chrome, Edge, Firefox, Brave, Opera, Yandex) o'zi jim turadi. Ro'yxat: treydagi menyu → "Istisnolar ro'yxati".
 
 <div align="center"><img src="docs/menu.png" alt="Treydagi menyu" width="520"></div>
 
