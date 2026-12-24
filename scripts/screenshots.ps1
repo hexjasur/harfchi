@@ -83,4 +83,7 @@ $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
 Start-Sleep 2
 Capture 'menu' ($screen.Width - 520) ($screen.Height - 260) 520 260
 
+$p = Get-Process harfchi
+"WorkingSet={0:N1}MB Private={1:N1}MB CPU={2:N2}s" -f ($p.WorkingSet64/1MB), ($p.PrivateMemorySize64/1MB), $p.CPU | Set-Content "$out\memory.txt"
+
 Stop-Process -Name harfchi, notepad -Force -ErrorAction SilentlyContinue
