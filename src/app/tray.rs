@@ -17,6 +17,9 @@ const TOGGLE: usize = 1;
 const AUTOSTART: usize = 2;
 const EXCLUSIONS: usize = 3;
 const EXIT: usize = 4;
+const ABOUT: usize = 5;
+
+const REPO: &str = env!("CARGO_PKG_REPOSITORY");
 
 /// Explorer qayta ishga tushganda (yoki kech yonganda) keladigan xabar.
 static TASKBAR_CREATED: AtomicU32 = AtomicU32::new(0);
@@ -122,6 +125,7 @@ unsafe fn menu(window: HWND) {
     add(check(settings::autostart_enabled()), AUTOSTART, "Windows bilan birga yonsin");
     add(MF_STRING, EXCLUSIONS, "Istisnolar ro'yxati...");
     add(MF_SEPARATOR, 0, "");
+    add(MF_STRING, ABOUT, "Dastur haqida");
     add(MF_STRING, EXIT, "Chiqish");
 
     let mut point = POINT { x: 0, y: 0 };
@@ -129,6 +133,26 @@ unsafe fn menu(window: HWND) {
     SetForegroundWindow(window); // aks holda menyu tashqariga bosganda yopilmaydi
     TrackPopupMenu(menu, TPM_RIGHTBUTTON, point.x, point.y, 0, window, null());
     DestroyMenu(menu);
+}
+
+unsafe fn about(window: HWND) {
+    let text = format!(
+        "Harfchi {}\n\
+         Yangi o'zbek alifbosida tez yozish uchun.\n\n\
+         Muallif: {}\n\
+         Yil: 2026\n\
+         Kod: {REPO}\n\n\
+         GitHub sahifasini ochaymi?",
+        env!("CARGO_PKG_VERSION"),
+        env!("CARGO_PKG_AUTHORS"),
+    );
+    let answer = MessageBoxW(
+        window, wide(&text).as_ptr(), wide("Dastur haqida").as_ptr(),
+        MB_YESNO | MB_ICONINFORMATION | MB_DEFBUTTON2 | MB_SETFOREGROUND,
+    );
+    if answer == IDYES {
+        ShellExecuteW(window, wide("open").as_ptr(), wide(REPO).as_ptr(), null(), null(), SW_SHOWNORMAL);
+    }
 }
 
 unsafe fn command(window: HWND, id: usize) {
@@ -146,6 +170,7 @@ unsafe fn command(window: HWND, id: usize) {
                 wide(&file).as_ptr(), null(), SW_SHOWNORMAL,
             );
         }
+        ABOUT => about(window),
         EXIT => PostQuitMessage(0),
         _ => {}
     }

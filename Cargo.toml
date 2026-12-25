@@ -1,9 +1,11 @@
 [package]
 name = "harfchi"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "sh -> ş, ch -> ç, o' -> ö, g' -> ğ: yangi o'zbek alifbosida tez yozish uchun treyda turadigan kichik ilova"
 license = "MIT"
+authors = ["Jasurbek Haydarov"]
+repository = "https://github.com/hexjasur/harfchi"
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [
